@@ -87,6 +87,22 @@ class PushbulletNotificationConfig(PushNotificationConfig):
             ),
         }
 
+    @classmethod
+    def configure_tools(
+        cls: Type["PushbulletNotificationConfig"], provider: str
+    ) -> List[Dict[str, Any]]:
+        """The tools of aimm's configure chat: check the token, send a test push."""
+        from .configure import tools
+
+        return tools(provider)
+
+    @classmethod
+    def playbook(cls: Type["PushbulletNotificationConfig"], kind: str) -> str:
+        """What the configure chat's playbook says about setting up Pushbullet."""
+        from .configure import playbook
+
+        return playbook(kind)
+
     # --- sending ----------------------------------------------------------------------------
 
     def push(self: "PushbulletNotificationConfig", title: str, message: str) -> Dict[str, Any]:

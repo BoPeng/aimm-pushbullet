@@ -35,6 +35,12 @@ The token belongs in the base config (`~/.ai-marketplace-monitor/config.toml`) o
 environment, never in a tenant's file. Pushes go to every device of the Pushbullet account
 the token belongs to, so `[user]` needs nothing of its own for Pushbullet.
 
+## In aimm's configure chat
+
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the chat checks the
+access token with `pushbullet.list_devices` (the account's name and devices), and
+`pushbullet.send_test` sends a test push once you agree.
+
 ## What you receive
 
 - One push per batch of new, updated or discounted listings. It is a link push: tapping it
@@ -50,7 +56,7 @@ shared delivery settings. Errors never show the access token.
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python -e ../aimm -e . pytest pytest-asyncio mypy types-requests
+uv pip install -p .venv/bin/python -e ../aimm -e ../aimm-configure -e . pytest pytest-asyncio mypy types-requests
 .venv/bin/python -m pytest
 ```
 
