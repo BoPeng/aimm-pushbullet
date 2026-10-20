@@ -121,7 +121,10 @@ def test_listings_are_a_link_push_to_the_first(posts: List[Dict[str, Any]]) -> N
     ]
     assert pushbullet().notify(
         listings,
-        [AIResponse(score=5, comment="Great match"), AIResponse(score=4, comment="Good")],
+        [
+            AIResponse(score=5, comment="Great match"),
+            AIResponse(score=4, comment="Good"),
+        ],
         [NotificationStatus.NOT_NOTIFIED] * 2,
     )
     (call,) = posts
@@ -178,7 +181,9 @@ def test_a_refused_push_raises_without_the_token(
     assert TOKEN not in str(e.value)
 
 
-def test_a_connection_error_does_not_show_the_token(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_connection_error_does_not_show_the_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     def fail(url: str, **kwargs: Any) -> None:
         raise requests.ConnectionError(f"cannot connect, headers {kwargs['headers']}")
 

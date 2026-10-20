@@ -36,7 +36,10 @@ def stock(engine: Engine) -> None:
         marketplace.results = {"bike": found}
         for listing in found:
             marketplace.details[listing.id] = demo_listing(
-                listing.id, listing.title, description="Good.", seller_id=f"s{listing.id}"
+                listing.id,
+                listing.title,
+                description="Good.",
+                seller_id=f"s{listing.id}",
             )
             marketplace.sellers[f"s{listing.id}"] = Seller(id=f"s{listing.id}", name="Pat")
 
@@ -60,7 +63,7 @@ async def test_a_tenant_is_notified_through_pushbullet(
     engine.open()
     assert engine.errors == {}
     stock(engine)
-    # rates the Trek 5, the rusty bike 1
+    # the first listing rated is a great match, the other is not
     ai = engine.instances(DemoAI)[0]
     ai.answers = ["Rating 5: Great match.", "Rating 1: No."]
     await engine.start()
