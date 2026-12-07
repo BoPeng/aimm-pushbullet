@@ -10,14 +10,14 @@ from logging import Logger
 from typing import Any, ClassVar, Dict, List, Mapping, Type
 
 import requests  # type: ignore
-from ai_marketplace_monitor.notification import (
+from aimm_core.notification import (
     CHANNEL,
     PushNotificationConfig,
     notification_field,
 )
 
 PUSHES_URL = "https://api.pushbullet.com/v2/pushes"
-PROJECT_URL = "https://github.com/BoPeng/ai-marketplace-monitor"
+PROJECT_URL = "https://github.com/BoPeng/aimm-core"
 TOKEN_ENV = "PUSHBULLET_TOKEN"
 TIMEOUT = 10
 

@@ -8,12 +8,12 @@ from unittest.mock import MagicMock
 
 import pytest
 import requests  # type: ignore
-from ai_marketplace_monitor.ai import AIResponse
-from ai_marketplace_monitor.channels import notification_section, supported_channels
-from ai_marketplace_monitor.digest import Digest, DigestListing, ItemDigest
-from ai_marketplace_monitor.notification import NotificationStatus
-from ai_marketplace_monitor.testing import demo_listing
-from ai_marketplace_monitor.utils import is_sensitive_key
+from aimm_core.ai import AIResponse
+from aimm_core.channels import notification_section, supported_channels
+from aimm_core.digest import Digest, DigestListing, ItemDigest
+from aimm_core.notification import NotificationStatus
+from aimm_core.testing import demo_listing
+from aimm_core.utils import is_sensitive_key
 
 from aimm_pushbullet import PushbulletError, PushbulletNotificationConfig, channel
 from tests.conftest import TOKEN, FakeResponse
@@ -100,7 +100,7 @@ def test_a_note(posts: List[Dict[str, Any]]) -> None:
     assert call["json"] == {
         "type": "note",
         "title": "New listing",
-        "body": "A bike for $50\n\nSent by https://github.com/BoPeng/ai-marketplace-monitor",
+        "body": "A bike for $50\n\nSent by https://github.com/BoPeng/aimm-core",
     }
     assert call["proxies"] is None
     assert call["timeout"] == 10
