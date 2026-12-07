@@ -1,6 +1,6 @@
 # aimm-pushbullet
 
-Pushbullet notifications for [AI Marketplace Monitor](https://github.com/BoPeng/ai-marketplace-monitor)
+Pushbullet notifications for [AI Marketplace Monitor](https://github.com/BoPeng/aimm-core)
 (aimm).
 
 aimm searches marketplaces for the items you describe, has an AI rate the listings it finds,
@@ -31,7 +31,7 @@ pushbullet_token = "${PUSHBULLET_TOKEN}"
 notify_with = ["pushbullet"]   # leave out to be notified through every channel
 ```
 
-The token belongs in the base config (`~/.ai-marketplace-monitor/config.toml`) or the
+The token belongs in the base config (`~/.aimm/config.toml`) or the
 environment, never in a tenant's file. Pushes go to every device of the Pushbullet account
 the token belongs to, so `[user]` needs nothing of its own for Pushbullet.
 
@@ -56,7 +56,7 @@ shared delivery settings. Errors never show the access token.
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python -e ../aimm -e ../aimm-configure -e . pytest pytest-asyncio mypy types-requests
+uv pip install -p .venv/bin/python -e ../aimm-core -e ../aimm-configure -e . pytest pytest-asyncio mypy types-requests
 .venv/bin/python -m pytest
 ```
 

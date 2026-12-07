@@ -144,7 +144,7 @@ async def test_the_configure_chat_runs_the_tools(
     assert gets.requests[0]["headers"] == {"Access-Token": TOKEN}
 
     assert (await tools.call("pushbullet.send_test", {}))["sent"] is True
-    assert (await configure.ConfigTools(path).call("pushbullet.send_test", {}))["declined"]
+    assert (await configure.ConfigTools(path).call("pushbullet.send_test", {}))["confirm_required"]
     assert len(posts) == 1
 
     gets.answers.append(FakeResponse(401, {"error": {"message": "Access token is missing"}}))
