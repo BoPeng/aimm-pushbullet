@@ -13,44 +13,9 @@ and tells you about the good ones. This plugin lets aimm tell you through
 pip install aimm-pushbullet
 ```
 
-## Set up
+## Documentation
 
-1. Sign in at [pushbullet.com](https://www.pushbullet.com), open **Settings > Account** and
-   click **Create Access Token**.
-2. Put the token in the environment variable `PUSHBULLET_TOKEN` (for example in your shell
-   profile), and add a section to aimm's config:
-
-```toml
-[notification.pushbullet]
-type = "pushbullet"
-pushbullet_token = "${PUSHBULLET_TOKEN}"
-# pushbullet_proxy = "http://proxy.example:3128"   # only if you need a proxy
-# digest_at = "08:00"                              # a daily digest at 8 am
-
-[user]
-notify_with = ["pushbullet"]   # leave out to be notified through every channel
-```
-
-The token belongs in the base config (`~/.aimm/config.toml`) or the
-environment, never in a tenant's file. Pushes go to every device of the Pushbullet account
-the token belongs to, so `[user]` needs nothing of its own for Pushbullet.
-
-## In aimm's configure chat
-
-With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the chat checks the
-access token with `pushbullet.list_devices` (the account's name and devices), and
-`pushbullet.send_test` sends a test push once you agree.
-
-## What you receive
-
-- One push per batch of new, updated or discounted listings. It is a link push: tapping it
-  opens the first listing, and its text lists every listing with its price, location, seller,
-  link and the AI's comment.
-- With `digest_at = "08:00"` in the section, the short daily digest.
-
-Pushbullet shows plain text, so `message_format` is always `plain_text` for this channel.
-Retries (`max_retries`, `retry_delay`) and rate limits (`rate_limit_enabled`, ...) are aimm's
-shared delivery settings. Errors never show the access token.
+Setup and options: **[aimm-pushbullet on the AI Marketplace Monitor documentation](https://ai-marketplace-monitor.readthedocs.io/en/latest/modular/aimm-pushbullet/index.html)**.
 
 ## Develop
 
