@@ -15,4 +15,4 @@ pip install aimm-pushbullet
 
 ## What it provides
 
-- [Notification channel](notification.md): how to set it up and its options
+- [Notification channel](notification.md): get alerts through Pushbullet: setup, and what you receive
